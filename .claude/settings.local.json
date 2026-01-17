@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(\"./face_rec_v1/Scripts/python.exe\" -c \"from src.tracking import ByteTracker, Track, KalmanFilter; print\\(''Tracking imports OK''\\); from src.main import EntranceMonitor; print\\(''Main imports OK''\\)\")",
+      "Bash(\"./face_rec_v1/Scripts/python.exe\" -m py_compile src/logic/geometry.py src/logic/line_crossing.py src/main.py)",
+      "Bash(\"./face_rec_v1/Scripts/python.exe\" -c \"from src.logic import LineCrossingDetector, CrossingEvent, Direction; print\\(''Logic imports OK''\\); from src.main import EntranceMonitor; print\\(''Main imports OK''\\)\")"
+    ]
+  }
+}

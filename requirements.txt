@@ -1,0 +1,30 @@
+# Core dependencies
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Deep Learning
+torch>=2.0.0
+ultralytics>=8.0.0
+
+# Configuration and logging
+pyyaml>=6.0.0
+python-dotenv>=1.0.0
+loguru>=0.7.0
+
+# Tracking (Phase 2)
+lap>=0.4.0
+scipy>=1.10.0
+
+# Face Recognition (Phase 4)
+insightface>=0.7.3
+onnxruntime-gpu>=1.16.0
+
+# Database (Phase 5)
+supabase>=2.0.0
+
+# API Server (Phase 5)
+fastapi>=0.104.0
+uvicorn>=0.24.0
+python-multipart>=0.0.6
+websockets>=12.0
+pydantic>=2.0.0

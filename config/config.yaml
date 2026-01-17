@@ -1,0 +1,138 @@
+# Entrance Access Monitoring System Configuration
+# Supports dual cameras (IN and OUT)
+
+# =============================================================================
+# CAMERAS CONFIGURATION
+# =============================================================================
+cameras:
+  # Entry camera (detects people coming IN)
+  entry:
+    id: "cam_entry"
+    name: "Entry Camera"
+    source: "0"  # Camera index, RTSP URL, or video file path
+    # source: "rtsp://192.168.1.100:554/stream1"
+    width: 1280
+    height: 720
+    fps: 30
+    buffer_size: 3
+    line:
+      start: [100, 360]
+      end: [1180, 360]
+      direction: "down"  # Crossing downward = IN
+    enabled: true
+
+  # Exit camera (detects people going OUT)
+  exit:
+    id: "cam_exit"
+    name: "Exit Camera"
+    source: "1"  # Second camera
+    # source: "rtsp://192.168.1.101:554/stream1"
+    width: 1280
+    height: 720
+    fps: 30
+    buffer_size: 3
+    line:
+      start: [100, 360]
+      end: [1180, 360]
+      direction: "down"  # Crossing downward = OUT (opposite context)
+    enabled: true
+
+# =============================================================================
+# DETECTION SETTINGS
+# =============================================================================
+detection:
+  model: "yolov8s.pt"
+  confidence_threshold: 0.5
+  nms_threshold: 0.45
+  device: "cuda:0"
+  input_size: 640
+
+# =============================================================================
+# TRACKING SETTINGS (ByteTrack)
+# =============================================================================
+tracking:
+  max_age: 30
+  min_hits: 3
+  iou_threshold: 0.3
+  high_threshold: 0.5
+  low_threshold: 0.1
+
+# =============================================================================
+# LINE CROSSING SETTINGS
+# =============================================================================
+line_crossing:
+  cooldown_frames: 60
+  min_trajectory_length: 3  # Minimum points needed to determine direction
+
+# =============================================================================
+# FACE DETECTION SETTINGS
+# =============================================================================
+face_detection:
+  enabled: true
+  model: "buffalo_l"
+  detection_threshold: 0.5
+  capture_window: 15  # Frames to capture face around crossing
+
+# =============================================================================
+# FACE RECOGNITION SETTINGS
+# =============================================================================
+face_recognition:
+  enabled: true
+  similarity_threshold: 0.5  # Increased from 0.4 for better accuracy
+  identity_db_path: "data/identities.pkl"
+  unknown_prefix: "Unknown"
+
+# =============================================================================
+# DATABASE (Supabase)
+# =============================================================================
+database:
+  enabled: false  # Set true after configuring Supabase
+  supabase_url: "${SUPABASE_URL}"
+  supabase_key: "${SUPABASE_KEY}"
+  batch_size: 10
+  flush_interval: 5.0
+  retry_attempts: 3
+  offline_queue_path: "data/offline_events.json"
+  sync_faces_to_cloud: true
+
+# =============================================================================
+# API SERVER (FastAPI)
+# =============================================================================
+api:
+  enabled: true
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://localhost:5173"
+  websocket_path: "/ws/stream"
+
+# =============================================================================
+# LOGGING
+# =============================================================================
+logging:
+  level: "INFO"
+  file: "logs/entrance_monitor.log"
+  rotation: "10 MB"
+  retention: "7 days"
+
+# =============================================================================
+# VISUALIZATION (for debugging)
+# =============================================================================
+visualization:
+  enabled: true
+  show_tracks: true
+  show_line: true
+  show_fps: true
+  show_counts: true
+  window_name: "Entrance Monitor"
+  output_video: null
+
+# =============================================================================
+# PATHS
+# =============================================================================
+paths:
+  data_dir: "data"
+  models_dir: "data/models"
+  logs_dir: "logs"
+  faces_dir: "data/faces"
